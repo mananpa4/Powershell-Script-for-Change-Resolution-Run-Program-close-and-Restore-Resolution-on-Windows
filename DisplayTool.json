@@ -1,0 +1,9 @@
+{
+  "AppPath": "C:\\Windows\\System32\\notepad.exe",
+  "AppArgs": "",
+  "Width": 1400,
+  "Height": 1050,
+  "Direction": "Toggle",
+  "PollSeconds": 2,
+  "TimeoutMinutes": 0
+}
