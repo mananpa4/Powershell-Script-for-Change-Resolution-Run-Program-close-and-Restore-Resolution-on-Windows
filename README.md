@@ -9,7 +9,7 @@
 > Uses Win32 `ChangeDisplaySettings` via P/Invoke. See [English usage](#english-usage).*
 
 ---
-<p align="center"><img src="https://github.com/mananpa4/Powershell-Script-for-Change-Resolution-Run-Program-close-and-Restore-Resolution-on-Windows/blob/main/assets/Captura.jpg" width="500"></p>
+<p align="center"><img src="https://github.com/mananpa4/Powershell-Script-for-Change-Resolution-Run-Program-close-and-Restore-Resolution-on-Windows/blob/main/Captura.jpg" width="500"></p>
 
 ## ✨ Qué incluye
 
@@ -111,7 +111,9 @@ los mismos parámetros, p. ej. `DisplayTool.exe -Action ShowOptimal`.
 Con consola para diagnosticar: `dist\DisplayTool-console.exe`.
 GUI con ventana: `dist\DisplayTool-GUI.exe`
 (o `.\DisplayTool-GUI.ps1` sin compilar). Se compila con
-`tools\Build-Exe.ps1 -GUI` (modo STA, sin consola).
+`tools\Build-Exe.ps1 -GUI` (modo STA, sin consola). La GUI incluye abajo el
+grupo **Apoya el proyecto** con los botones de donativo
+(☕ Buy me a coffee y ♥ PayPal).
 
 O directamente con PowerShell:
 

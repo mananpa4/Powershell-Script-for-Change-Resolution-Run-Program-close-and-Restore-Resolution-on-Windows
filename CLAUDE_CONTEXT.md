@@ -2,7 +2,7 @@
 
 > Este archivo se actualiza en cada sesión relevante. `CLAUDE.md` es permanente;
 > aquí va todo lo temporal: estado, decisiones, bugs y próximos pasos.
-> Última actualización: 2026-09-20 (sesión 7: multi-monitor B13).
+> Última actualización: 2026-09-20 (sesión 8: botones de donativos en GUI).
 
 ## 1. Estado actual
 
@@ -198,6 +198,15 @@ while ([Resolution.Native]::EnumDisplaySettings($null, $mode, [ref]$dm)) {
 
 ## 8. Historial de sesiones
 
+- 2026-09-20 (sesión 8) — Botones de donativos en la GUI (grupo "Apoya el
+  proyecto"): replicado el estilo de Apk-to-Android-Project (café `#FFDD00`
+  → buymeacoffee.com/mananpa4g, PayPal `#003087` → paypal donate
+  `DVGCZBQZCAFYU`). Hallazgo: en CompactFiles solo existe
+  `paypal-donate-button.png` (el café es vector XAML); se copió el png y se
+  descargó el badge oficial Ko-Fi a `Iconos/` (backup, incluidos en el setup).
+  Incidente: el emoji 💙 (fuera del BMP) se corrompió al escribir el `.ps1`;
+  regla: **usar BMP o escapes `$([char]0x…)` para glifos no-ASCII**
+  (♥ = 0x2665, ☕ = 0x2615 literal verificado OK). Recompilado + setup OK.
 - 2026-09-20 (sesión 7) — B13: captura del usuario mostró monitor físico real
   (Intel UHD + W2712RU @165Hz) + Honor virtual coexistiendo. El `NULL`
   podía resolver al virtual y se fijaban 59 Hz obsoletos → BADMODE.

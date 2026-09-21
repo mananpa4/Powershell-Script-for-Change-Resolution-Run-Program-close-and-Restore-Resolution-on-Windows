@@ -52,6 +52,8 @@ Source: "..\Pin-ToTaskbar.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion isreadme
 Source: "..\Iconos\Iconsmind-Outline-Orientation-2-2.ico"; DestDir: "{app}\Iconos"; Flags: ignoreversion
 Source: "..\Iconos\Iconsmind-Outline-Orientation-2-2.png"; DestDir: "{app}\Iconos"; Flags: ignoreversion
+Source: "..\Iconos\paypal-donate-button.png"; DestDir: "{app}\Iconos"; Flags: ignoreversion
+Source: "..\Iconos\kofi-donate-button.png"; DestDir: "{app}\Iconos"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\DisplayTool Toggle"; Filename: "{app}\DisplayTool.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Iconos\Iconsmind-Outline-Orientation-2-2.ico"; HotKey: "ctrl+shift+alt+F12"; Comment: "Toggle screen orientation (optimal-based)"

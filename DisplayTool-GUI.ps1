@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     DisplayTool GUI - WinForms front-end (optimal resolution + orientation + run-program).
 .DESCRIPTION
@@ -344,7 +344,7 @@ $cfg = Read-ToolConfig -Dir $appDir
 
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'DisplayTool 2.0 - Pantalla'
-$form.Size = New-Object System.Drawing.Size(460, 600)
+$form.Size = New-Object System.Drawing.Size(460, 666)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedDialog'
 $form.MaximizeBox = $false
@@ -472,6 +472,49 @@ $btnLog.Text = 'Ver log'; $btnLog.Location = New-Object System.Drawing.Point(348
 $btnLog.Size = New-Object System.Drawing.Size(66, 30)
 $gSys.Controls.Add($btnLog)
 $y += 68
+
+# ---- Donations (same style/links as Apk-to-Android-Project header buttons) ----
+$script:DonatePayPalUrl = 'https://www.paypal.com/donate/?hosted_button_id=DVGCZBQZCAFYU'
+$script:DonateCoffeeUrl = 'https://www.buymeacoffee.com/mananpa4g'
+
+function Open-DonateLink {
+    param([string]$Url)
+    try {
+        Set-Status ('Abriendo: {0}' -f $Url)
+        Start-Process -FilePath $Url
+    }
+    catch { Set-Status ('No se pudo abrir el enlace: {0}' -f $_.Exception.Message) }
+}
+
+$gDon = Add-Group 'Apoya el proyecto' $y 60
+$btnCoffee = New-Object System.Windows.Forms.Button
+$btnCoffee.Text = '☕ Buy me a coffee'
+$btnCoffee.Location = New-Object System.Drawing.Point(10, 20); $btnCoffee.Size = New-Object System.Drawing.Size(200, 30)
+$btnCoffee.FlatStyle = 'Flat'
+$btnCoffee.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(200, 170, 0)
+$btnCoffee.FlatAppearance.BorderSize = 1
+$btnCoffee.BackColor = [System.Drawing.Color]::FromArgb(255, 221, 0)
+$btnCoffee.ForeColor = [System.Drawing.Color]::Black
+$btnCoffee.Font = New-Object System.Drawing.Font('Segoe UI', 8.25, [System.Drawing.FontStyle]::Bold)
+$btnCoffee.Cursor = 'Hand'
+$toolTipDon = New-Object System.Windows.Forms.ToolTip
+$toolTipDon.SetToolTip($btnCoffee, $script:DonateCoffeeUrl)
+$gDon.Controls.Add($btnCoffee)
+$btnDonPayPal = New-Object System.Windows.Forms.Button
+$btnDonPayPal.Text = $([char]0x2665 + ' Donate / PayPal')
+$btnDonPayPal.Location = New-Object System.Drawing.Point(216, 20); $btnDonPayPal.Size = New-Object System.Drawing.Size(198, 30)
+$btnDonPayPal.FlatStyle = 'Flat'
+$btnDonPayPal.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(0, 30, 100)
+$btnDonPayPal.FlatAppearance.BorderSize = 1
+$btnDonPayPal.BackColor = [System.Drawing.Color]::FromArgb(0, 48, 135)
+$btnDonPayPal.ForeColor = [System.Drawing.Color]::White
+$btnDonPayPal.Font = New-Object System.Drawing.Font('Segoe UI', 8.25, [System.Drawing.FontStyle]::Bold)
+$btnDonPayPal.Cursor = 'Hand'
+$toolTipDon.SetToolTip($btnDonPayPal, $script:DonatePayPalUrl)
+$gDon.Controls.Add($btnDonPayPal)
+$btnCoffee.Add_Click({ Open-DonateLink $script:DonateCoffeeUrl })
+$btnDonPayPal.Add_Click({ Open-DonateLink $script:DonatePayPalUrl })
+$y += 66
 
 $status = New-Object System.Windows.Forms.StatusStrip
 $statusLabel = New-Object System.Windows.Forms.ToolStripStatusLabel
